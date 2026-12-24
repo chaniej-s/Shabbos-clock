@@ -1,172 +1,161 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172b3a">
-  <title>Shabbos Clock</title>
-  <style>
-    :root{color-scheme:light;--navy:#172b3a;--blue:#31566d;--cream:#fbf8f1;--gold:#c69b52;--ink:#23313a;--muted:#687781;--line:#e5e0d6}
-    *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
-    header{background:var(--navy);color:white;padding:28px 20px 24px;text-align:center}
-    header h1{margin:0;font-family:Georgia,serif;font-size:2rem;font-weight:500}header p{margin:7px 0 0;color:#dce5e9}
-    main{max-width:680px;margin:22px auto;padding:0 15px 40px}
-    .card{background:white;border:1px solid var(--line);border-radius:16px;padding:19px;margin:14px 0;box-shadow:0 3px 12px #172b3a0a}
-    h2{font-size:1.12rem;margin:0 0 13px;color:var(--navy)}.muted{color:var(--muted);font-size:.9rem}
-    .time{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.time:last-child{border:0}
-    .time strong{font-size:1.08rem}.field{display:grid;gap:6px;margin:11px 0}label{font-weight:600;font-size:.92rem}
-    input,select,button{font:inherit}input,select{width:100%;padding:11px 12px;border:1px solid #cbd3d7;border-radius:9px;background:white;color:var(--ink)}
-    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
-    button{border:0;border-radius:9px;padding:11px 15px;background:var(--navy);color:white;font-weight:650;cursor:pointer}
-    button.secondary{background:#e9eef0;color:var(--navy)}button.danger{background:#f7e8e5;color:#8a3025}
-    .reminder{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
-    .reminder:last-child{border:0}.reminder small{display:block;color:var(--muted);margin-top:3px}
-    .reminder-actions{display:flex;gap:6px;flex-shrink:0}.reminder-actions button{padding:7px 10px;font-size:.85rem}
-    .notice{background:#fff7e6;border:1px solid #ecd8ad;padding:12px;border-radius:10px;font-size:.88rem;line-height:1.45}
-    .status{font-size:.9rem;color:var(--blue);margin-top:10px;min-height:1.2em}
-    footer{text-align:center;color:var(--muted);font-size:.8rem;padding:8px 12px 28px}
-    @media(max-width:460px){.row{grid-template-columns:1fr}.card{padding:16px}.reminder{align-items:flex-start}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#263b35">
+<title>Shabbos Clock</title>
+<style>
+:root{color-scheme:light;--ink:#24352f;--muted:#65736d;--line:#dce5df;--paper:#f5f8f5;--green:#29483d;--gold:#d9b86c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:650px;margin:auto;padding:22px 16px 42px}.hero{text-align:center;padding:18px 8px 22px}
+h1{font-size:30px;margin:0 0 5px;color:var(--green)}.sub{color:var(--muted);margin:0}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin:13px 0;box-shadow:0 3px 14px #20372a0a}
+h2{font-size:19px;margin:0 0 13px}.row{display:flex;gap:9px;align-items:center}.row>*{min-width:0}
+input,select,button{font:inherit;border-radius:10px;padding:11px 12px;border:1px solid #cbd8d0}
+input,select{background:white;color:var(--ink);width:100%}button{background:var(--green);color:white;border:0;font-weight:650;cursor:pointer}
+button.secondary{background:#edf3ee;color:var(--green);border:1px solid var(--line)}button.danger{background:#fff0ed;color:#9b382d;border:1px solid #f0d1ca}
+label{display:block;font-size:13px;font-weight:650;color:var(--muted);margin:10px 0 5px}
+.timegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.timebox{background:#f5f8f5;border-radius:12px;padding:13px}.timebox span{display:block;color:var(--muted);font-size:13px}.timebox strong{font-size:21px}
+.reminder{display:flex;align-items:center;gap:9px;padding:12px 0;border-top:1px solid var(--line)}.reminder:first-of-type{border-top:0}.reminder .details{flex:1}.reminder strong{display:block}.reminder small{color:var(--muted)}.reminder input[type=checkbox]{width:19px;height:19px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}
+.muted{color:var(--muted);font-size:13px;line-height:1.45}.status{margin-top:10px;font-size:14px;color:var(--muted);min-height:20px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.full{grid-column:1/-1}
+.hidden{display:none!important}
+@media(max-width:430px){.row{align-items:stretch}.row button{white-space:nowrap}.timebox strong{font-size:19px}}
+</style>
 </head>
 <body>
-<header><h1>Shabbos Clock</h1><p>Your Shabbos times and personal reminders</p></header>
 <main>
-  <section class="card">
-    <h2>Shabbos times</h2>
-    <div class="field"><label for="location">Location (city or ZIP code)</label><input id="location" placeholder="e.g. Brooklyn, NY"></div>
-    <div class="actions"><button id="saveLocation">Save location & update times</button><button class="secondary" id="useLocation">Use my location</button></div>
-    <div id="times" aria-live="polite" class="muted" style="margin-top:14px">Enter a location to load the next Shabbos times.</div>
-    <div id="timeStatus" class="status"></div>
-  </section>
+<header class="hero"><h1>Shabbos Clock</h1><p class="sub">Your local Shabbos times and personal reminders</p></header>
 
-  <section class="card">
-    <h2>My reminders</h2>
-    <p class="muted">These reminders belong to this device only. Other people who use the same link can create their own.</p>
-    <div id="reminders"></div>
-    <div class="actions"><button id="addReminder">+ Add a reminder</button><button class="secondary" id="notifyPermission">Enable notifications</button></div>
-    <div id="reminderStatus" class="status"></div>
-  </section>
+<section class="card">
+<h2>Your location</h2>
+<label for="location">City or ZIP code</label>
+<div class="row"><input id="location" placeholder="e.g. Brooklyn, NY or 11219"><button id="saveLocation">Update</button></div>
+<div id="placeInfo" class="muted" style="margin-top:9px">Enter your city or ZIP code to get local times.</div>
+<div id="status" class="status" role="status"></div>
+</section>
 
-  <section class="card" id="editor" hidden>
-    <h2 id="editorTitle">Add a reminder</h2>
-    <div class="field"><label for="reminderName">What should I be reminded to do?</label><input id="reminderName" maxlength="70" placeholder="e.g. Set hot water"></div>
-    <div class="row">
-      <div class="field"><label for="amount">How long before candle lighting?</label><input id="amount" type="number" min="0" max="168" step="1" value="2"></div>
-      <div class="field"><label for="unit">Unit</label><select id="unit"><option value="60">Minutes</option><option value="3600" selected>Hours</option><option value="86400">Days</option></select></div>
-    </div>
-    <div class="field"><label><input id="enabled" type="checkbox" checked style="width:auto;margin-right:7px"> Reminder is on</label></div>
-    <div class="actions"><button id="saveReminder">Save reminder</button><button class="secondary" id="cancelEdit">Cancel</button></div>
-    <div id="editorStatus" class="status"></div>
-  </section>
-  <div class="notice">
-    <strong>Important about notifications:</strong> Allow notifications when asked. Browser reminders can be delivered while this page is open. Android and browser battery settings may pause a website when it is closed, so this web version cannot guarantee alarms after you fully close it. For dependable closed-app alarms, a native app or a properly configured push-notification service is needed.
-  </div>
+<section class="card">
+<h2>This Shabbos</h2>
+<div class="timegrid">
+<div class="timebox"><span>Friday · Candle lighting</span><strong id="candles">—</strong></div>
+<div class="timebox"><span>Saturday · Havdalah</span><strong id="havdalah">—</strong></div>
+</div>
+<p class="muted" id="dateLabel" style="margin-bottom:0">Times are calculated for the location above.</p>
+</section>
+
+<section class="card">
+<h2>My reminders</h2>
+<p class="muted">These reminders are saved only on this device. Each person who uses the app can set up their own.</p>
+<div id="reminders"></div>
+<div class="actions" style="margin-top:12px"><button id="addReminder" class="secondary">+ Add a reminder</button><button id="enableNotifications" class="secondary">Enable notifications</button></div>
+<p class="muted">Notifications work while this page is open. Your phone or browser may pause them if the app is closed or the device is asleep.</p>
+</section>
+
+<div id="editor" class="card hidden">
+<h2 id="editorTitle">Add a reminder</h2>
+<div class="formgrid">
+<div class="full"><label for="reminderName">Reminder name</label><input id="reminderName" placeholder="e.g. Set hot water"></div>
+<div><label for="amount">How long before candle lighting?</label><input id="amount" type="number" min="0" value="2"></div>
+<div><label for="unit">Time unit</label><select id="unit"><option value="hours">Hours</option><option value="minutes">Minutes</option><option value="days">Days</option></select></div>
+</div>
+<div class="actions" style="margin-top:14px"><button id="saveReminder">Save reminder</button><button id="cancelEditor" class="secondary">Cancel</button></div>
+</div>
+<footer class="muted" style="text-align:center;padding:10px">Please verify candle-lighting times with your local Jewish calendar.</footer>
 </main>
-<footer>Personal settings are saved on this device and are not shared with other users.</footer>
 <script>
-(() => {
-  const $ = id => document.getElementById(id);
-  const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
-  const write = (key, value) => localStorage.setItem(key, JSON.stringify(value));
-  let reminders = read('shabbosClock.reminders', [
-    {id: crypto.randomUUID(), name:'Set hot water', amount:2, unit:3600, enabled:true},
-    {id: crypto.randomUUID(), name:'Take a shower', amount:1, unit:3600, enabled:true}
-  ]);
-  let editId = null, candleTime = null, scheduled = new Set();
-  $('location').value = localStorage.getItem('shabbosClock.location') || 'Brooklyn, NY';
-
-  function renderReminders() {
-    const root = $('reminders'); root.innerHTML = '';
-    if (!reminders.length) root.innerHTML = '<p class="muted">No reminders yet. Add one whenever you like.</p>';
-    reminders.forEach(r => {
-      const div = document.createElement('div'); div.className = 'reminder';
-      const left = document.createElement('div');
-      const title = document.createElement('strong'); title.textContent = r.name;
-      const detail = document.createElement('small');
-      const unitName = r.unit === 60 ? 'minute(s)' : r.unit === 3600 ? 'hour(s)' : 'day(s)';
-      detail.textContent = `${r.amount} ${unitName} before candle lighting · ${r.enabled ? 'On' : 'Off'}`;
-      left.append(title, detail);
-      const buttons = document.createElement('div'); buttons.className = 'reminder-actions';
-      const edit = document.createElement('button'); edit.className = 'secondary'; edit.textContent = 'Edit'; edit.onclick = () => openEditor(r.id);
-      const del = document.createElement('button'); del.className = 'danger'; del.textContent = 'Delete'; del.onclick = () => { reminders = reminders.filter(x => x.id !== r.id); persist(); };
-      buttons.append(edit, del); div.append(left, buttons); root.append(div);
-    });
+const $=id=>document.getElementById(id);
+const defaults=[{id:'hotwater',name:'Set hot water',amount:2,unit:'hours',enabled:true},{id:'shower',name:'Shower',amount:1,unit:'hours',enabled:true}];
+let reminders=JSON.parse(localStorage.getItem('shabbos-reminders')||'null')||defaults;
+let locationData=JSON.parse(localStorage.getItem('shabbos-location')||'null');
+let editingId=null, scheduled=[];
+function persist(){localStorage.setItem('shabbos-reminders',JSON.stringify(reminders))}
+function showStatus(s){$('status').textContent=s}
+function renderReminders(){
+ const root=$('reminders');root.innerHTML='';
+ if(!reminders.length){root.innerHTML='<p class="muted">No reminders yet. Add one below.</p>';return}
+ reminders.forEach(r=>{
+  const el=document.createElement('div');el.className='reminder';
+  const check=document.createElement('input');check.type='checkbox';check.checked=!!r.enabled;check.setAttribute('aria-label','Enable '+r.name);
+  check.addEventListener('change',()=>{r.enabled=check.checked;persist();scheduleReminders()});
+  const details=document.createElement('div');details.className='details';
+  const name=document.createElement('strong');name.textContent=r.name;
+  const desc=document.createElement('small');desc.textContent=`${r.amount} ${r.unit} before candle lighting`;
+  details.append(name,desc);
+  const edit=document.createElement('button');edit.className='secondary';edit.textContent='Edit';edit.addEventListener('click',()=>openEditor(r.id));
+  const del=document.createElement('button');del.className='danger';del.textContent='Delete';del.addEventListener('click',()=>{reminders=reminders.filter(x=>x.id!==r.id);persist();renderReminders();scheduleReminders()});
+  el.append(check,details,edit,del);root.append(el);
+ });
+}
+function openEditor(id=null){
+ editingId=id;const r=reminders.find(x=>x.id===id);
+ $('editorTitle').textContent=r?'Edit reminder':'Add a reminder';
+ $('reminderName').value=r?.name||'';$('amount').value=r?.amount??1;$('unit').value=r?.unit||'hours';
+ $('editor').classList.remove('hidden');$('reminderName').focus();
+}
+$('addReminder').onclick=()=>openEditor();
+$('cancelEditor').onclick=()=>$('editor').classList.add('hidden');
+$('saveReminder').onclick=()=>{
+ const name=$('reminderName').value.trim(),amount=Number($('amount').value),unit=$('unit').value;
+ if(!name||!Number.isFinite(amount)||amount<0){alert('Enter a reminder name and a valid time.');return}
+ if(editingId){Object.assign(reminders.find(x=>x.id===editingId),{name,amount,unit})}
+ else reminders.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name,amount,unit,enabled:true});
+ persist();renderReminders();$('editor').classList.add('hidden');scheduleReminders();
+};
+function fmt(ts,tz){return new Intl.DateTimeFormat(undefined,{timeZone:tz,hour:'numeric',minute:'2-digit'}).format(new Date(ts))}
+async function lookupLocation(query){
+ showStatus('Finding your location…');
+ const url='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q='+encodeURIComponent(query);
+ const res=await fetch(url,{headers:{'Accept':'application/json'}});if(!res.ok)throw Error('Location search failed');
+ const arr=await res.json();if(!arr.length)throw Error('I could not find that city or ZIP code. Try adding the state.');
+ return {lat:Number(arr[0].lat),lon:Number(arr[0].lon),label:arr[0].display_name};
+}
+async function getTimezone(lat,lon){
+ const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m&timezone=auto`;
+ const r=await fetch(u);if(!r.ok)throw Error('Could not determine the time zone');const d=await r.json();return d.timezone;
+}
+async function loadTimes(loc){
+ showStatus('Loading local Shabbos times…');
+ const tz=await getTimezone(loc.lat,loc.lon);
+ const url=`https://www.hebcal.com/shabbat?cfg=json&latitude=${loc.lat}&longitude=${loc.lon}&tzid=${encodeURIComponent(tz)}& M=on`;
+ const clean=url.replace('& M=on','&M=on');
+ const res=await fetch(clean);if(!res.ok)throw Error('Could not load Shabbos times');
+ const data=await res.json();
+ const candle=data.items.find(x=>x.category==='candles');
+ const hav=data.items.find(x=>x.category==='havdalah');
+ if(!candle||!hav)throw Error('Shabbos times were not returned for this location');
+ $('candles').textContent=fmt(candle.date,tz);$('havdalah').textContent=fmt(hav.date,tz);
+ $('dateLabel').textContent=`${new Intl.DateTimeFormat(undefined,{timeZone:tz,weekday:'long',month:'long',day:'numeric'}).format(new Date(candle.date))} · ${tz}`;
+ $('placeInfo').textContent=loc.label+' · Time zone: '+tz;
+ loc.tz=tz;loc.candleDate=candle.date;localStorage.setItem('shabbos-location',JSON.stringify(loc));
+ showStatus('Times updated for your location.');scheduleReminders();
+}
+$('saveLocation').onclick=async()=>{
+ const q=$('location').value.trim();if(!q){showStatus('Enter a city or ZIP code first.');return}
+ try{const loc=await lookupLocation(q);await loadTimes(loc)}catch(e){showStatus(e.message||'Something went wrong. Please try again.')}
+};
+function scheduleReminders(){
+ scheduled.forEach(clearTimeout);scheduled=[];
+ if(!locationData?.candleDate)return;
+ const candle=new Date(locationData.candleDate).getTime(),now=Date.now();
+ reminders.filter(r=>r.enabled).forEach(r=>{
+  const factor=r.unit==='days'?86400000:r.unit==='hours'?3600000:60000;
+  const at=candle-r.amount*factor,delay=at-now;
+  if(delay>0&&delay<2147480000&&'Notification'in window&&Notification.permission==='granted'){
+   scheduled.push(setTimeout(()=>new Notification('Shabbos reminder',{body:r.name}),delay));
   }
-  function persist(){ write('shabbosClock.reminders', reminders); renderReminders(); scheduleReminders(); }
-  function openEditor(id=null) {
-    editId = id; const r = reminders.find(x=>x.id===id);
-    $('editorTitle').textContent = r ? 'Edit reminder' : 'Add a reminder';
-    $('reminderName').value = r?.name || ''; $('amount').value = r?.amount ?? 1;
-    $('unit').value = String(r?.unit ?? 3600); $('enabled').checked = r?.enabled ?? true;
-    $('editor').hidden = false; $('reminderName').focus();
-  }
-  $('addReminder').onclick = () => openEditor();
-  $('cancelEdit').onclick = () => $('editor').hidden = true;
-  $('saveReminder').onclick = () => {
-    const name = $('reminderName').value.trim(), amount = Number($('amount').value), unit = Number($('unit').value);
-    if (!name || !Number.isFinite(amount) || amount < 0 || amount > 168) { $('editorStatus').textContent = 'Enter a reminder name and a number from 0 to 168.'; return; }
-    const item = {id:editId || crypto.randomUUID(), name, amount, unit, enabled:$('enabled').checked};
-    reminders = editId ? reminders.map(x=>x.id===editId?item:x) : [...reminders,item];
-    persist(); $('editor').hidden = true; $('editorStatus').textContent = '';
-  };
-  $('notifyPermission').onclick = async () => {
-    if (!('Notification' in window)) { $('reminderStatus').textContent = 'Notifications are not supported in this browser.'; return; }
-    const result = await Notification.requestPermission();
-    $('reminderStatus').textContent = result === 'granted' ? 'Notifications enabled on this device.' : 'Notifications were not enabled. You can change this in browser settings.';
-    scheduleReminders();
-  };
-  async function loadTimes(lat, lon, label) {
-    $('timeStatus').textContent = 'Loading Shabbos times…';
-    $('times').textContent = '';
-    try {
-      const url = `https://www.hebcal.com/shabbat?cfg=json&latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&M=on&b=18`;
-      const res = await fetch(url); if (!res.ok) throw new Error('Time service unavailable');
-      const data = await res.json();
-      const candle = data.items.find(x => x.category === 'candles');
-      const havdalah = data.items.find(x => x.category === 'havdalah');
-      if (!candle) throw new Error('Could not find the next candle-lighting time.');
-      candleTime = new Date(candle.date);
-      $('times').innerHTML = '';
-      const rows = [['Location',label],['Candle lighting',new Date(candle.date).toLocaleString([], {weekday:'long',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})],['Havdalah',havdalah ? new Date(havdalah.date).toLocaleString([], {weekday:'long',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}) : 'Not available']];
-      rows.forEach(([k,v])=>{const d=document.createElement('div');d.className='time';const a=document.createElement('span');a.textContent=k;const b=document.createElement('strong');b.textContent=v;d.append(a,b);$('times').append(d);});
-      $('timeStatus').textContent = 'Times updated. Reminder schedule refreshed.';
-      scheduled.clear(); scheduleReminders();
-    } catch(e) { $('timeStatus').textContent = e.message + ' Check the location and try again.'; }
-  }
-  $('saveLocation').onclick = async () => {
-    const q = $('location').value.trim(); if(!q) return;
-    $('timeStatus').textContent = 'Finding location…';
-    try {
-      const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`);
-      const a = await r.json(); if(!a.length) throw new Error('Location not found');
-      localStorage.setItem('shabbosClock.location',q); loadTimes(a[0].lat,a[0].lon,q);
-    } catch(e) { $('timeStatus').textContent = e.message + '. Try a city and state or ZIP code.'; }
-  };
-  $('useLocation').onclick = () => {
-    if(!navigator.geolocation){$('timeStatus').textContent='Location is not available in this browser.';return;}
-    $('timeStatus').textContent='Requesting your location…';
-    navigator.geolocation.getCurrentPosition(p=>{const label='My current location';$('location').value=label;localStorage.setItem('shabbosClock.location',label);loadTimes(p.coords.latitude,p.coords.longitude,label);},()=>{$('timeStatus').textContent='Could not access your location. Enter a city or ZIP code instead.';});
-  };
-  function scheduleReminders() {
-    if(!candleTime || !('Notification' in window) || Notification.permission !== 'granted') return;
-    const now = Date.now();
-    reminders.filter(r=>r.enabled).forEach(r=>{
-      const at = candleTime.getTime() - r.amount*r.unit;
-      const key = `${candleTime.toISOString()}-${r.id}`;
-      if(at > now && !scheduled.has(key)) {
-        scheduled.add(key);
-        window.setTimeout(()=>{
-          if(Notification.permission==='granted') new Notification('Shabbos Clock', {body:r.name, icon:'', tag:key});
-        }, Math.min(at-now, 2147480000));
-      }
-    });
-  }
-  renderReminders();
-  // Load the default Brooklyn location at first launch.
-  $('saveLocation').click();
-  // Recalculate when the page becomes visible again.
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden) $('saveLocation').click();});
-})();
+ });
+}
+$('enableNotifications').onclick=async()=>{
+ if(!('Notification'in window)){alert('Notifications are not supported by this browser.');return}
+ const p=await Notification.requestPermission();showStatus(p==='granted'?'Notifications enabled while the page is active.':'Notification permission was not granted.');
+ scheduleReminders();
+};
+$('location').value=locationData?.label?.split(',').slice(0,2).join(',')||'Brooklyn, NY';
+renderReminders();
+if(locationData){loadTimes(locationData).catch(e=>showStatus(e.message||'Could not refresh times.'))}
+else $('saveLocation').click();
 </script>
-</body>
-</html>
+</body></html>
