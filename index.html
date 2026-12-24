@@ -1,1 +1,253 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172b43">
+<title>My Shabbos Clock</title>
+<style>
+body {
+  margin:0;
+  padding:25px;
+  background:#f3f5f8;
+  color:#172b43;
+  font-family:Arial,sans-serif;
+  text-align:center;
+}
+.card {
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  max-width:420px;
+  margin:20px auto;
+  box-shadow:0 4px 18px #0001;
+}
+h1 {font-size:30px;margin-bottom:8px}
+.time {font-size:38px;font-weight:bold;margin:15px}
+.reminder {
+  background:#edf2f8;
+  padding:18px;
+  border-radius:12px;
+  margin:12px 0;
+}
+button {
+  background:#183b63;
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:14px 20px;
+  font-size:16px;
+  margin:8px;
+}
+input {
+  padding:12px;
+  font-size:18px;
+  width:110px;
+  text-align:center;
+  border:1px solid #aaa;
+  border-radius:8px;
+}
+.small {color:#777;font-size:13px}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h1>🕯️ My Shabbos Clock</h1>
+<p>Getting ready for Shabbos</p>
+
+<div class="reminder">
+<div>Candle lighting</div>
+<div class="time" id="candles">Loading...</div>
+<div id="countdown">Calculating...</div>
+</div>
+
+<div class="reminder">
+<h3>♨️ Hot Water</h3>
+<h2>2 Hours Before</h2>
+<div id="hotwater">Waiting for Shabbos time</div>
+</div>
+
+<div class="reminder">
+<h3>🚿 Shower Reminder</h3>
+<h2>1 Hour Before</h2>
+<div id="shower">Waiting for Shabbos time</div>
+</div>
+
+<hr>
+
+<h3>Your Location</h3>
+<p>Enter your ZIP code:</p>
+<input id="zip" maxlength="5" inputmode="numeric"
+placeholder="ZIP code">
+<br>
+<button onclick="saveLocation()">Save Location</button>
+<button onclick="enableAlerts()">Enable Notifications</button>
+<button onclick="loadTimes()">Refresh Times</button>
+
+<p class="small" id="status">
+Enter your ZIP code to begin.
+</p>
+<p class="small">
+Shabbos times provided by Hebcal.
+</p>
+</div>
+
+<script>
+let candleTime = null;
+let hotTime = null;
+let showerTime = null;
+let fired = {};
+
+const zipInput = document.getElementById("zip");
+zipInput.value = localStorage.getItem("shabbosZip") || "";
+
+function saveLocation() {
+  const zip = zipInput.value.trim();
+  if (!/^\d{5}$/.test(zip)) {
+    alert("Please enter a valid 5-digit ZIP code.");
+    return;
+  }
+  localStorage.setItem("shabbosZip",zip);
+  loadTimes();
+}
+
+async function loadTimes() {
+  const zip = zipInput.value.trim();
+
+  if (!/^\d{5}$/.test(zip)) {
+    document.getElementById("status").textContent =
+      "Please enter your ZIP code first.";
+    return;
+  }
+
+  document.getElementById("status").textContent =
+    "Loading Shabbos times...";
+
+  try {
+    const url =
+      "https://www.hebcal.com/shabbat?cfg=json&zip=" +
+      zip + "&M=on&b=18";
+
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Could not load times");
+
+    const data = await response.json();
+    const now = new Date();
+
+    const candles = data.items
+      .filter(item => item.category === "candles")
+      .map(item => ({
+        title:item.title,
+        date:new Date(item.date)
+      }))
+      .filter(item => item.date > now)
+      .sort((a,b) => a.date-b.date);
+
+    if (!candles.length) {
+      throw new Error("No upcoming candle lighting time found");
+    }
+
+    candleTime = candles[0].date;
+    hotTime = new Date(candleTime.getTime()-120*60000);
+    showerTime = new Date(candleTime.getTime()-60*60000);
+
+    document.getElementById("candles").textContent =
+      candleTime.toLocaleTimeString([],{
+        hour:"numeric",minute:"2-digit"
+      });
+
+    document.getElementById("status").textContent =
+      candles[0].title + " • " +
+      candleTime.toLocaleDateString();
+
+    updateClock();
+
+  } catch(error) {
+    document.getElementById("status").textContent =
+      "Unable to load times. Check your internet and ZIP code.";
+    console.error(error);
+  }
+}
+
+function formatTime(date) {
+  return date.toLocaleTimeString([],{
+    hour:"numeric",minute:"2-digit"
+  });
+}
+
+function updateClock() {
+  if (!candleTime) return;
+
+  const now = new Date();
+  const remaining = candleTime-now;
+
+  if (remaining <= 0) {
+    document.getElementById("countdown").textContent =
+      "Shabbos has begun ❤️";
+    return;
+  }
+
+  const hours = Math.floor(remaining/3600000);
+  const minutes = Math.floor((remaining%3600000)/60000);
+  const seconds = Math.floor((remaining%60000)/1000);
+
+  document.getElementById("countdown").textContent =
+    hours+" hours "+minutes+" minutes "+seconds+" seconds remaining";
+
+  document.getElementById("hotwater").textContent =
+    formatTime(hotTime);
+
+  document.getElementById("shower").textContent =
+    formatTime(showerTime);
+
+  checkReminder("hot",hotTime,
+    "♨️ Time to set up hot water for Shabbos!");
+
+  checkReminder("shower",showerTime,
+    "🚿 Time to shower before Shabbos!");
+}
+
+function checkReminder(name,time,message) {
+  if (!time) return;
+
+  const now = new Date();
+  const difference = time-now;
+
+  if (difference <= 0 && difference > -60000 &&
+      !fired[name]) {
+    fired[name] = true;
+
+    if ("Notification" in window &&
+        Notification.permission === "granted") {
+      new Notification("My Shabbos Clock",{
+        body:message
+      });
+    }
+
+    alert(message);
+  }
+}
+
+async function enableAlerts() {
+  if (!("Notification" in window)) {
+    alert("Notifications are not supported in this browser.");
+    return;
+  }
+
+  const permission = await Notification.requestPermission();
+
+  if (permission === "granted") {
+    alert("Notifications enabled!");
+  } else {
+    alert("Please allow notifications in your browser settings.");
+  }
+}
+
+setInterval(updateClock,1000);
+
+if (zipInput.value) loadTimes();
+</script>
+</body>
+</html>
