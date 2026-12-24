@@ -1,3 +1,4 @@
+
 {
   "name": "Shabbos Clock",
   "short_name": "Shabbos Clock",
@@ -6,5 +7,17 @@
   "scope": "/Shabbos-clock/",
   "display": "standalone",
   "background_color": "#f5f8f5",
-  "theme_color": "#29483d"
+  "theme_color": "#29483d",
+  "icons": [
+    {
+      "src": "/Shabbos-clock/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/Shabbos-clock/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
