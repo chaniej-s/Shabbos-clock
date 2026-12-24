@@ -1,0 +1,10 @@
+{
+  "name": "Shabbos Clock",
+  "short_name": "Shabbos Clock",
+  "description": "Your personal Shabbos times and reminders",
+  "start_url": "/Shabbos-clock/",
+  "scope": "/Shabbos-clock/",
+  "display": "standalone",
+  "background_color": "#f5f8f5",
+  "theme_color": "#29483d"
+}
