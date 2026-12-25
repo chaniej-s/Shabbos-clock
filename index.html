@@ -3,99 +3,202 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#142d29">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f6f7f1">
 <link rel="manifest" href="./manifest.json">
 <title>Shabbos Clock</title>
 
 <style>
-* { box-sizing:border-box; }
-
 :root {
-  --green:#183b32;
-  --dark:#102b25;
-  --light:#eaf1eb;
-  --gold:#c5a96b;
-  --white:#fff;
+  --bg:#f6f7f1;
+  --card:#ffffff;
+  --sage:#8fa995;
+  --green:#355b49;
+  --dark:#254536;
+  --muted:#87948a;
+  --cream:#e9eee4;
+  --gold:#c4a56a;
+  --line:#e9ede7;
 }
 
-html {
+* {box-sizing:border-box}
+
+html,body {
+  margin:0;
   min-height:100%;
-  background:var(--dark);
+  background:var(--bg);
+  color:var(--dark);
+  font-family:Arial,sans-serif;
 }
 
 body {
-  margin:0;
   min-height:100vh;
   min-height:100dvh;
+}
+
+button,input {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+.app {
   width:100%;
-  font-family:Arial,sans-serif;
+  max-width:600px;
+  min-height:100vh;
+  min-height:100dvh;
+  margin:auto;
+  padding-bottom:calc(90px + env(safe-area-inset-bottom));
+}
+
+.top {
+  padding:calc(23px + env(safe-area-inset-top)) 23px 16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.brand {
+  font-size:23px;
+  font-weight:750;
+  letter-spacing:-.5px;
+}
+
+.brand span {
+  color:var(--sage);
+}
+
+.top-date {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.icon-button {
+  width:46px;
+  height:46px;
+  border-radius:16px;
+  border:1px solid var(--line);
+  background:white;
+  font-size:20px;
   color:var(--green);
-  background:#f1f5f0;
 }
 
-header {
-  background:var(--dark);
-  color:white;
-  padding:calc(22px + env(safe-area-inset-top)) 20px 22px;
-  text-align:center;
+.screen {
+  display:none;
+  padding:8px 20px 24px;
 }
 
-header h1 {
-  font-size:28px;
-  margin:0;
+.screen.active {
+  display:block;
 }
 
-header p {
-  color:#c5d7cd;
+.greeting {
   font-size:14px;
-  margin:8px 0 0;
+  color:var(--muted);
+  margin:12px 3px 15px;
 }
 
-main {
-  width:100%;
-  min-height:calc(100dvh - 100px);
-  padding:18px 16px calc(35px + env(safe-area-inset-bottom));
-}
-
-.clock-card {
+.hero {
   background:var(--green);
   color:white;
-  border-radius:25px;
-  text-align:center;
-  padding:30px 12px;
-  width:100%;
-  box-shadow:0 5px 18px #183b3220;
+  border-radius:29px;
+  padding:27px 22px 25px;
+  position:relative;
+  overflow:hidden;
 }
 
-#clock {
-  font-size:clamp(58px,17vw,100px);
-  font-weight:700;
+.hero:after {
+  content:"";
+  position:absolute;
+  width:180px;
+  height:180px;
+  border:1px solid #ffffff18;
+  border-radius:50%;
+  right:-70px;
+  top:-90px;
+}
+
+.hero-label {
+  font-size:12px;
+  letter-spacing:1.7px;
+  color:#d1dfd2;
+  text-transform:uppercase;
+}
+
+.clock {
+  font-size:clamp(55px,15vw,82px);
+  line-height:1.15;
   letter-spacing:-3px;
+  font-weight:700;
+  margin:14px 0 5px;
   font-variant-numeric:tabular-nums;
 }
 
-#today {
-  font-size:18px;
-  margin-top:10px;
-  color:#e0e9e2;
+.hero-date {
+  font-size:14px;
+  color:#d1dfd2;
 }
 
-#location {
+.location {
+  font-size:11px;
+  color:#d1dfd2;
+  margin-top:18px;
+}
+
+.countdown-card {
+  background:#e9eee4;
+  border-radius:24px;
+  margin-top:16px;
+  padding:22px;
+  text-align:center;
+}
+
+.eyebrow {
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.3px;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+
+.countdown {
+  font-size:clamp(30px,9vw,42px);
+  font-weight:750;
+  color:var(--green);
+  margin-top:9px;
+  font-variant-numeric:tabular-nums;
+}
+
+.countdown-sub {
+  color:var(--muted);
   font-size:12px;
-  margin-top:12px;
-  color:#c4d7cb;
-  overflow-wrap:anywhere;
+  margin-top:5px;
 }
 
-.section-title {
-  font-size:23px;
-  font-weight:bold;
-  margin:25px 3px 13px;
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:27px 2px 13px;
 }
 
-.times {
+.section-heading h2 {
+  margin:0;
+  font-size:19px;
+  letter-spacing:-.3px;
+}
+
+.small-link {
+  color:var(--green);
+  border:0;
+  background:none;
+  font-size:13px;
+  font-weight:700;
+}
+
+.times-grid {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:12px;
@@ -103,235 +206,434 @@ main {
 
 .time-card {
   background:white;
+  border:1px solid var(--line);
   border-radius:22px;
-  padding:22px 10px;
-  text-align:center;
-  box-shadow:0 3px 12px #183b3210;
+  padding:19px 14px;
   min-width:0;
 }
 
-.symbol {
-  font-size:32px;
+.time-icon {
+  font-size:25px;
+  margin-bottom:13px;
 }
 
-.time-card h3 {
-  font-size:12px;
-  color:#78877d;
-  margin:12px 0;
+.time-label {
+  font-size:10px;
+  color:var(--muted);
+  font-weight:700;
+  letter-spacing:.8px;
 }
 
-.time {
-  font-size:clamp(23px,7vw,34px);
-  font-weight:bold;
+.time-value {
+  font-size:clamp(23px,7vw,31px);
+  font-weight:750;
+  margin-top:9px;
+  color:var(--green);
   white-space:nowrap;
 }
 
 .time-date {
-  font-size:12px;
-  color:#829087;
-  margin-top:9px;
+  font-size:11px;
+  color:var(--muted);
+  margin-top:7px;
 }
 
-.countdown {
-  margin-top:14px;
-  padding:23px 12px;
-  text-align:center;
-  border-radius:22px;
-  background:#dfeae1;
-}
-
-.countdown h3 {
-  font-size:17px;
-  margin:0 0 10px;
-}
-
-#countdown {
-  font-size:clamp(27px,8vw,43px);
-  font-weight:bold;
-  color:#245c48;
-  font-variant-numeric:tabular-nums;
-}
-
-.reminder {
+.reminder-card {
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:8px;
+  gap:10px;
   background:white;
-  border-radius:17px;
-  padding:17px 13px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:16px;
   margin-bottom:10px;
 }
 
-.reminder strong {
-  font-size:16px;
-  overflow-wrap:anywhere;
-}
-
-.reminder small {
-  display:block;
-  font-size:12px;
-  color:#829087;
-  margin-top:6px;
-}
-
-.actions {
+.reminder-icon {
+  width:43px;
+  height:43px;
+  border-radius:14px;
   display:flex;
-  gap:5px;
+  justify-content:center;
+  align-items:center;
+  background:var(--cream);
+  font-size:20px;
   flex-shrink:0;
 }
 
-button {
-  border:0;
-  border-radius:13px;
-  padding:13px 15px;
+.reminder-info {
+  flex:1;
+  min-width:0;
+}
+
+.reminder-name {
+  font-weight:700;
   font-size:15px;
-  font-weight:bold;
-  background:#245b49;
-  color:white;
-  cursor:pointer;
+  overflow-wrap:anywhere;
 }
 
-button.secondary {
-  background:#e4ede6;
-  color:#245b49;
+.reminder-detail {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:5px;
 }
 
-button.danger {
-  background:#f7e9e6;
-  color:#a23e35;
+.reminder-actions {
+  display:flex;
+  gap:5px;
 }
 
-.full {
+.mini-button {
+  border:0;
+  background:var(--cream);
+  color:var(--green);
+  border-radius:11px;
+  padding:10px;
+  font-size:13px;
+}
+
+.add-button {
   width:100%;
-  padding:18px;
-  font-size:17px;
-  margin-top:12px;
+  border:0;
+  border-radius:16px;
+  background:var(--green);
+  color:white;
+  padding:17px;
+  font-size:16px;
+  font-weight:700;
+  margin-top:10px;
 }
 
-.settings {
-  display:none;
+.notification-button {
+  width:100%;
+  border:1px solid #dce5da;
+  border-radius:16px;
   background:white;
-  padding:22px 17px;
-  margin-top:18px;
-  border-radius:22px;
+  color:var(--green);
+  padding:15px;
+  margin-top:10px;
+  font-size:14px;
+  font-weight:700;
 }
 
-.settings h2 {
-  margin-top:0;
+.form-card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:20px;
+  margin-top:15px;
+}
+
+.form-card h3 {
+  margin:0 0 16px;
+  font-size:18px;
 }
 
 label {
   display:block;
-  font-size:14px;
-  font-weight:bold;
-  margin:17px 0 8px;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:700;
+  margin:15px 0 7px;
 }
 
 input {
   width:100%;
   padding:15px;
-  border:1px solid #d2ded5;
-  border-radius:12px;
-  font-size:17px;
-  background:#fafcf9;
-  color:#183b32;
+  border:1px solid #dfe6dd;
+  background:#fafbf8;
+  border-radius:13px;
+  font-size:16px;
+  color:var(--dark);
+  outline-color:var(--sage);
+}
+
+.primary-button {
+  width:100%;
+  padding:15px;
+  margin-top:16px;
+  background:var(--green);
+  color:white;
+  border:0;
+  border-radius:14px;
+  font-weight:700;
+}
+
+.secondary-button {
+  width:100%;
+  padding:14px;
+  margin-top:9px;
+  background:var(--cream);
+  color:var(--green);
+  border:0;
+  border-radius:14px;
+  font-weight:700;
+}
+
+.setting-row {
+  background:white;
+  padding:17px;
+  border-radius:17px;
+  margin-bottom:10px;
+  border:1px solid var(--line);
+}
+
+.setting-title {
+  font-weight:700;
+  font-size:15px;
+}
+
+.setting-description {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:5px;
+  line-height:1.5;
 }
 
 .status {
   text-align:center;
-  font-size:12px;
-  color:#7c8a80;
-  padding:20px 5px;
-  overflow-wrap:anywhere;
+  font-size:11px;
+  color:var(--muted);
+  margin:22px 5px;
+  line-height:1.5;
 }
 
-footer {
+.empty {
+  background:white;
+  border-radius:18px;
+  padding:22px;
   text-align:center;
-  padding:15px;
-  font-size:12px;
-  color:#829087;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.bottom-nav {
+  position:fixed;
+  z-index:10;
+  bottom:0;
+  left:0;
+  right:0;
+  width:100%;
+  max-width:600px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  background:#ffffffef;
+  backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  padding:10px 10px calc(10px + env(safe-area-inset-bottom));
+}
+
+.nav-item {
+  border:0;
+  background:none;
+  color:#929d94;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  padding:7px 4px;
+  font-size:11px;
+  font-weight:600;
+}
+
+.nav-icon {
+  font-size:22px;
+}
+
+.nav-item.active {
+  color:var(--green);
+}
+
+.nav-item.active .nav-icon {
+  background:var(--cream);
+  border-radius:12px;
+  padding:5px 16px;
 }
 
 @media(min-width:600px) {
-  main { padding:25px; }
-  .clock-card { padding:40px 20px; }
+  .bottom-nav {
+    border-left:1px solid var(--line);
+    border-right:1px solid var(--line);
+    border-radius:20px 20px 0 0;
+  }
 }
-
 </style>
 </head>
 
 <body>
 
-<header>
-  <h1>🕯️ Shabbos Clock</h1>
-  <p>Your personal Shabbos companion</p>
+<div class="app">
+
+<header class="top">
+  <div>
+    <div class="brand">Shabbos <span>Clock</span> 🕯️</div>
+    <div class="top-date" id="headerDate">Your weekly companion</div>
+  </div>
+  <button class="icon-button" onclick="showScreen('settings')">⚙️</button>
 </header>
 
-<main>
+<!-- HOME -->
 
-<section class="clock-card">
-  <div id="clock">--:--:--</div>
-  <div id="today">Loading date...</div>
-  <div id="location">Finding your location...</div>
-</section>
+<section class="screen active" id="home">
 
-<div class="section-title">This Shabbos</div>
+  <div class="greeting">A little more time for what matters.</div>
 
-<section class="times">
-
-  <div class="time-card">
-    <div class="symbol">🕯️</div>
-    <h3>CANDLE LIGHTING</h3>
-    <div class="time" id="candle">--:--</div>
-    <div class="time-date" id="candleDate">Loading...</div>
+  <div class="hero">
+    <div class="hero-label">Your local time</div>
+    <div class="clock" id="clock">--:--</div>
+    <div class="hero-date" id="today">Loading date...</div>
+    <div class="location" id="location">Finding your location...</div>
   </div>
 
-  <div class="time-card">
-    <div class="symbol">🌙</div>
-    <h3>HAVDALAH</h3>
-    <div class="time" id="havdalah">--:--</div>
-    <div class="time-date" id="havdalahDate">Loading...</div>
+  <div class="countdown-card">
+    <div class="eyebrow">Countdown to candle lighting</div>
+    <div class="countdown" id="countdown">--:--:--</div>
+    <div class="countdown-sub" id="countdownDate">Loading Shabbos times...</div>
   </div>
 
+  <div class="section-heading">
+    <h2>This Shabbos</h2>
+  </div>
+
+  <div class="times-grid">
+    <div class="time-card">
+      <div class="time-icon">🕯️</div>
+      <div class="time-label">CANDLE LIGHTING</div>
+      <div class="time-value" id="candle">--:--</div>
+      <div class="time-date" id="candleDate">Loading...</div>
+    </div>
+
+    <div class="time-card">
+      <div class="time-icon">🌙</div>
+      <div class="time-label">HAVDALAH</div>
+      <div class="time-value" id="havdalah">--:--</div>
+      <div class="time-date" id="havdalahDate">Loading...</div>
+    </div>
+  </div>
+
+  <div class="section-heading">
+    <h2>My Reminders</h2>
+    <button class="small-link" onclick="showScreen('reminders')">See all →</button>
+  </div>
+
+  <div id="homeReminders"></div>
+
+  <button class="notification-button" onclick="enableNotifications()">
+    🔔 Enable Notifications
+  </button>
+
+  <div class="status" id="status">Updating your Shabbos times...</div>
 </section>
 
-<section class="countdown">
-  <h3>Time until candle lighting</h3>
-  <div id="countdown">Calculating...</div>
+<!-- REMINDERS -->
+
+<section class="screen" id="reminders">
+  <div class="section-heading">
+    <h2>My Reminders</h2>
+  </div>
+
+  <p style="font-size:13px;color:var(--muted);line-height:1.6">
+    Create your own reminders and choose how long before candle lighting you want to be reminded.
+  </p>
+
+  <div id="allReminders"></div>
+
+  <div class="form-card">
+    <h3 id="formTitle">Add a reminder</h3>
+
+    <label for="reminderName">Reminder name</label>
+    <input id="reminderName" placeholder="Example: Prepare hot water">
+
+    <label for="reminderHours">Hours before candle lighting</label>
+    <input id="reminderHours" type="number" min="0" max="168"
+           step="0.25" placeholder="2">
+
+    <button class="primary-button" onclick="saveReminder()">
+      Save Reminder
+    </button>
+
+    <button class="secondary-button" id="cancelEdit"
+            onclick="cancelEdit()" style="display:none">
+      Cancel Editing
+    </button>
+  </div>
 </section>
 
-<div class="section-title">My Reminders</div>
-<div id="reminders"></div>
+<!-- SETTINGS -->
 
-<button class="full" onclick="toggleSettings()">
-  ⚙️ Settings & Reminders
-</button>
+<section class="screen" id="settings">
+  <div class="section-heading">
+    <h2>Settings</h2>
+  </div>
 
-<button class="full secondary" onclick="enableNotifications()">
-  🔔 Enable Notifications
-</button>
+  <div class="setting-row">
+    <div class="setting-title">📍 Location</div>
+    <div class="setting-description" id="settingsLocation">
+      Automatically detected from your phone.
+    </div>
+    <button class="secondary-button" onclick="requestLocation()">
+      Update Location
+    </button>
+  </div>
 
-<section class="settings" id="settings">
-  <h2>My Reminder Settings</h2>
-  <p>Add your own reminders. They will be saved on this phone.</p>
+  <div class="setting-row">
+    <div class="setting-title">🕒 Time Zone</div>
+    <div class="setting-description" id="settingsTimezone">
+      Automatically follows your phone.
+    </div>
+  </div>
 
-  <label for="reminderName">Reminder name</label>
-  <input id="reminderName" placeholder="Example: Prepare hot water">
+  <div class="setting-row">
+    <div class="setting-title">🕯️ Shabbos Times</div>
+    <div class="setting-description">
+      Times are calculated using your location and updated automatically.
+    </div>
+    <button class="secondary-button" onclick="requestLocation()">
+      Refresh Shabbos Times
+    </button>
+  </div>
 
-  <label for="reminderHours">Hours before candle lighting</label>
-  <input id="reminderHours" type="number"
-         min="0" max="168" step="0.25" placeholder="2">
+  <div class="setting-row">
+    <div class="setting-title">🔔 Notifications</div>
+    <div class="setting-description" id="notificationStatus">
+      Set up notifications for your personal reminders.
+    </div>
+    <button class="secondary-button" onclick="enableNotifications()">
+      Enable Notifications
+    </button>
+  </div>
 
-  <button class="full" onclick="addReminder()">+ Add Reminder</button>
-  <button class="full secondary" onclick="toggleSettings()">Close Settings</button>
+  <div class="setting-row">
+    <div class="setting-title">💚 About Shabbos Clock</div>
+    <div class="setting-description">
+      Your personal weekly companion. Your reminders are stored on this device.
+    </div>
+  </div>
 </section>
 
-<div class="status" id="status">Connecting...</div>
+<nav class="bottom-nav">
+  <button class="nav-item active" data-screen="home"
+          onclick="showScreen('home')">
+    <span class="nav-icon">⌂</span>
+    Home
+  </button>
 
-</main>
+  <button class="nav-item" data-screen="reminders"
+          onclick="showScreen('reminders')">
+    <span class="nav-icon">◷</span>
+    Reminders
+  </button>
 
-<footer>Shabbos Clock · Your personal weekly companion</footer>
+  <button class="nav-item" data-screen="settings"
+          onclick="showScreen('settings')">
+    <span class="nav-icon">⚙</span>
+    Settings
+  </button>
+</nav>
+
+</div>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -341,35 +643,45 @@ const LOCATION_KEY = "shabbosLocation";
 
 let candleTime = null;
 let havdalahTime = null;
-let reminderTimers = [];
+let reminders = [];
+let editingId = null;
 let currentTimezone = "";
 let currentDate = "";
-let refreshInProgress = false;
-
-let reminders;
+let lastLocation = null;
+let loading = false;
+let timers = [];
 
 try {
-  reminders = JSON.parse(localStorage.getItem(REMINDER_KEY)) || null;
+  reminders = JSON.parse(localStorage.getItem(REMINDER_KEY)) || [];
 } catch(e) {
-  reminders = null;
+  reminders = [];
 }
 
-if (!Array.isArray(reminders)) {
+if (!Array.isArray(reminders)) reminders = [];
+
+if (reminders.length === 0) {
   reminders = [
     {id:1,name:"Set hot water",hours:2},
     {id:2,name:"Take a shower",hours:1}
   ];
 }
 
-function saveReminders() {
+function saveData() {
   localStorage.setItem(REMINDER_KEY,JSON.stringify(reminders));
 }
 
-function formatTime(date) {
-  return date.toLocaleTimeString([],{
-    hour:"numeric",
-    minute:"2-digit"
+function showScreen(screen) {
+  document.querySelectorAll(".screen").forEach(s => {
+    s.classList.toggle("active",s.id === screen);
   });
+
+  document.querySelectorAll(".nav-item").forEach(b => {
+    b.classList.toggle("active",b.dataset.screen === screen);
+  });
+
+  if (screen === "reminders") renderReminders();
+  if (screen === "settings") renderSettings();
+  window.scrollTo(0,0);
 }
 
 function updateClock() {
@@ -377,8 +689,7 @@ function updateClock() {
 
   $("clock").textContent = now.toLocaleTimeString([],{
     hour:"numeric",
-    minute:"2-digit",
-    second:"2-digit"
+    minute:"2-digit"
   });
 
   $("today").textContent = now.toLocaleDateString([],{
@@ -388,306 +699,331 @@ function updateClock() {
     year:"numeric"
   });
 
-  if (!candleTime) return;
+  $("headerDate").textContent = now.toLocaleDateString([],{
+    weekday:"long",
+    month:"short",
+    day:"numeric"
+  });
 
-  const diff = candleTime.getTime() - now.getTime();
+  if (candleTime) {
+    const diff = candleTime.getTime()-now.getTime();
 
-  if (diff <= 0) {
-    $("countdown").textContent = "Shabbos has begun";
-    return;
+    if (diff <= 0) {
+      $("countdown").textContent = "Shabbos has begun";
+    } else {
+      const days = Math.floor(diff/86400000);
+      const hours = Math.floor(diff%86400000/3600000);
+      const minutes = Math.floor(diff%3600000/60000);
+      const seconds = Math.floor(diff%60000/1000);
+
+      $("countdown").textContent =
+        (days ? days+"d " : "")+
+        hours+"h "+minutes+"m "+seconds+"s";
+    }
   }
+}
 
-  const days = Math.floor(diff/86400000);
-  const hours = Math.floor(diff%86400000/3600000);
-  const minutes = Math.floor(diff%3600000/60000);
-  const seconds = Math.floor(diff%60000/1000);
-
-  $("countdown").textContent =
-    (days ? days+"d " : "") +
-    hours+"h "+minutes+"m "+seconds+"s";
+function formatTime(date) {
+  return date.toLocaleTimeString([],{
+    hour:"numeric",
+    minute:"2-digit"
+  });
 }
 
 function renderReminders() {
-  $("reminders").replaceChildren();
+  const home = $("homeReminders");
+  const all = $("allReminders");
 
-  reminders.forEach(r => {
-    const item = document.createElement("div");
-    item.className = "reminder";
-
-    const info = document.createElement("div");
-    const title = document.createElement("strong");
-    title.textContent = r.name;
-
-    const detail = document.createElement("small");
-    detail.textContent = r.hours+" hours before candle lighting";
-
-    info.append(title,detail);
-
-    const actions = document.createElement("div");
-    actions.className = "actions";
-
-    const edit = document.createElement("button");
-    edit.className = "secondary";
-    edit.textContent = "Edit";
-    edit.onclick = () => editReminder(r.id);
-
-    const remove = document.createElement("button");
-    remove.className = "danger";
-    remove.textContent = "×";
-    remove.onclick = () => deleteReminder(r.id);
-
-    actions.append(edit,remove);
-    item.append(info,actions);
-    $("reminders").append(item);
-  });
+  home.replaceChildren();
+  all.replaceChildren();
 
   if (!reminders.length) {
-    $("reminders").textContent = "No reminders added yet.";
+    home.innerHTML = '<div class="empty">No reminders yet.</div>';
+    all.innerHTML = '<div class="empty">Add your first reminder below.</div>';
+    return;
   }
+
+  reminders.forEach(r => {
+    const makeCard = () => {
+      const card = document.createElement("div");
+      card.className = "reminder-card";
+
+      const icon = document.createElement("div");
+      icon.className = "reminder-icon";
+      icon.textContent = "🕯️";
+
+      const info = document.createElement("div");
+      info.className = "reminder-info";
+
+      const name = document.createElement("div");
+      name.className = "reminder-name";
+      name.textContent = r.name;
+
+      const detail = document.createElement("div");
+      detail.className = "reminder-detail";
+      detail.textContent = r.hours+" hours before candle lighting";
+
+      info.append(name,detail);
+      card.append(icon,info);
+      return card;
+    };
+
+    home.append(makeCard());
+
+    const card = makeCard();
+    const actions = document.createElement("div");
+    actions.className = "reminder-actions";
+
+    const edit = document.createElement("button");
+    edit.className = "mini-button";
+    edit.textContent = "Edit";
+    edit.onclick = () => startEdit(r.id);
+
+    const del = document.createElement("button");
+    del.className = "mini-button";
+    del.textContent = "×";
+    del.onclick = () => deleteReminder(r.id);
+
+    actions.append(edit,del);
+    card.append(actions);
+    all.append(card);
+  });
 }
 
-function addReminder() {
+function saveReminder() {
   const name = $("reminderName").value.trim();
   const raw = $("reminderHours").value;
   const hours = Number(raw);
 
   if (!name || raw === "" || !Number.isFinite(hours) ||
       hours < 0 || hours > 168) {
-    alert("Please enter a name and valid number of hours.");
+    alert("Please enter a reminder name and valid number of hours.");
     return;
   }
 
-  reminders.push({
-    id:Date.now(),
-    name,
-    hours
-  });
+  if (editingId !== null) {
+    const r = reminders.find(x => x.id === editingId);
+    if (r) {
+      r.name = name;
+      r.hours = hours;
+    }
+  } else {
+    reminders.push({
+      id:Date.now(),
+      name,
+      hours
+    });
+  }
 
-  saveReminders();
+  saveData();
+  clearForm();
   renderReminders();
   scheduleReminders();
-
-  $("reminderName").value = "";
-  $("reminderHours").value = "";
 }
 
-function editReminder(id) {
+function startEdit(id) {
   const r = reminders.find(x => x.id === id);
   if (!r) return;
 
-  const name = prompt("Reminder name:",r.name);
-  if (name === null) return;
+  editingId = id;
+  $("reminderName").value = r.name;
+  $("reminderHours").value = r.hours;
+  $("formTitle").textContent = "Edit reminder";
+  $("cancelEdit").style.display = "block";
 
-  const raw = prompt("Hours before candle lighting:",r.hours);
-  if (raw === null) return;
+  window.scrollTo({
+    top:document.body.scrollHeight,
+    behavior:"smooth"
+  });
+}
 
-  const hours = Number(raw);
+function clearForm() {
+  editingId = null;
+  $("reminderName").value = "";
+  $("reminderHours").value = "";
+  $("formTitle").textContent = "Add a reminder";
+  $("cancelEdit").style.display = "none";
+}
 
-  if (!name.trim() || raw.trim() === "" ||
-      !Number.isFinite(hours) || hours < 0 || hours > 168) {
-    alert("Please enter valid information.");
-    return;
-  }
-
-  r.name = name.trim();
-  r.hours = hours;
-
-  saveReminders();
-  renderReminders();
-  scheduleReminders();
+function cancelEdit() {
+  clearForm();
 }
 
 function deleteReminder(id) {
   if (!confirm("Delete this reminder?")) return;
 
   reminders = reminders.filter(r => r.id !== id);
-  saveReminders();
+  saveData();
   renderReminders();
   scheduleReminders();
 }
 
-function toggleSettings() {
-  const el = $("settings");
-  el.style.display =
-    el.style.display === "block" ? "none" : "block";
+function renderSettings() {
+  $("settingsTimezone").textContent =
+    Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+  $("notificationStatus").textContent =
+    ("Notification" in window)
+      ? "Permission: "+Notification.permission
+      : "Notifications are not supported in this browser.";
 }
 
 async function enableNotifications() {
   if (!("Notification" in window)) {
-    alert("Notifications are not supported here.");
+    alert("Notifications are not supported.");
     return;
   }
 
   const permission = await Notification.requestPermission();
+  renderSettings();
 
   if (permission === "granted") {
-    alert("Notifications are enabled.");
+    alert("Notifications enabled!");
     scheduleReminders();
   } else {
     alert("Please allow notifications in your phone settings.");
   }
 }
 
-async function sendNotification(title,body) {
+async function notify(title,body) {
   if (!("Notification" in window) ||
       Notification.permission !== "granted") return;
 
   try {
-    if ("serviceWorker" in navigator) {
-      const registration = await navigator.serviceWorker.ready;
-      await registration.showNotification(title,{
-        body,
-        icon:"./icon-192.png",
-        badge:"./icon-192.png"
-      });
-    } else {
-      new Notification(title,{body});
-    }
+    const reg = await navigator.serviceWorker.ready;
+    await reg.showNotification(title,{
+      body,
+      icon:"./icon-192.png",
+      badge:"./icon-192.png"
+    });
   } catch(e) {
-    console.log("Notification error:",e);
+    console.log(e);
   }
 }
 
 function scheduleReminders() {
-  reminderTimers.forEach(clearTimeout);
-  reminderTimers = [];
+  timers.forEach(clearTimeout);
+  timers = [];
 
-  if (!candleTime ||
-      !("Notification" in window) ||
+  if (!candleTime || !("Notification" in window) ||
       Notification.permission !== "granted") return;
 
-  const now = Date.now();
-
   reminders.forEach(r => {
-    const when = candleTime.getTime() - r.hours*3600000;
-    const delay = when-now;
+    const when = candleTime.getTime()-r.hours*3600000;
+    const delay = when-Date.now();
 
     if (delay > 0 && delay < 2147480000) {
-      reminderTimers.push(setTimeout(() => {
-        sendNotification("Shabbos Reminder 🕯️",r.name);
+      timers.push(setTimeout(() => {
+        notify("Shabbos Reminder 🕯️",r.name);
       },delay));
     }
   });
 }
 
 async function loadTimes(lat,lon) {
+  if (loading) return;
+  loading = true;
+
   const timezone =
     Intl.DateTimeFormat().resolvedOptions().timeZone;
 
   currentTimezone = timezone;
 
-  $("location").textContent =
-    "Local time zone: "+timezone;
+  $("location").textContent = "Your local time zone: "+timezone;
 
   const url =
-    "https://www.hebcal.com/shabbat?cfg=json" +
-    "&latitude="+encodeURIComponent(lat) +
-    "&longitude="+encodeURIComponent(lon) +
-    "&tzid="+encodeURIComponent(timezone) +
+    "https://www.hebcal.com/shabbat?cfg=json"+
+    "&latitude="+encodeURIComponent(lat)+
+    "&longitude="+encodeURIComponent(lon)+
+    "&tzid="+encodeURIComponent(timezone)+
     "&M=on&b=18";
 
   try {
     const response = await fetch(url,{cache:"no-store"});
-
     if (!response.ok) throw new Error("Times unavailable");
 
     const data = await response.json();
-    const now = new Date();
-
+    const now = Date.now();
     const items = data.items || [];
 
     const candle = items.find(x =>
       x.category === "candles" &&
-      new Date(x.date).getTime() > now.getTime()
+      new Date(x.date).getTime() > now
     );
 
-    if (!candle) throw new Error("Upcoming candle time not found");
+    if (!candle) throw new Error("Candle time unavailable");
 
-    const newCandle = new Date(candle.date);
+    candleTime = new Date(candle.date);
 
     const havdalah = items.find(x =>
       x.category === "havdalah" &&
-      new Date(x.date).getTime() > newCandle.getTime()
+      new Date(x.date).getTime() > candleTime.getTime()
     );
 
-    candleTime = newCandle;
     havdalahTime = havdalah ? new Date(havdalah.date) : null;
 
     $("candle").textContent = formatTime(candleTime);
-
     $("candleDate").textContent =
       candleTime.toLocaleDateString([],{
-        weekday:"long",
-        month:"short",
-        day:"numeric"
+        weekday:"long",month:"short",day:"numeric"
       });
 
-    if (havdalahTime) {
-      $("havdalah").textContent = formatTime(havdalahTime);
-      $("havdalahDate").textContent =
-        havdalahTime.toLocaleDateString([],{
-          weekday:"long",
-          month:"short",
-          day:"numeric"
-        });
-    } else {
-      $("havdalah").textContent = "--:--";
-      $("havdalahDate").textContent = "Unavailable";
-    }
+    $("havdalah").textContent =
+      havdalahTime ? formatTime(havdalahTime) : "--:--";
+
+    $("havdalahDate").textContent =
+      havdalahTime
+        ? havdalahTime.toLocaleDateString([],{
+            weekday:"long",month:"short",day:"numeric"
+          })
+        : "Unavailable";
+
+    $("countdownDate").textContent =
+      "Next candle lighting · "+formatTime(candleTime);
 
     $("status").textContent =
-      "Shabbos times automatically updated · "+timezone;
+      "✓ Times automatically updated for your location.";
 
     scheduleReminders();
 
-  } catch(error) {
-    console.error(error);
+  } catch(e) {
+    console.log(e);
     $("status").textContent =
-      "Unable to update Shabbos times. Check your internet connection.";
+      "Unable to update times. Check your internet connection.";
+  } finally {
+    loading = false;
   }
 }
 
-function startLocation() {
+function requestLocation() {
   if (!navigator.geolocation) {
     $("status").textContent = "Location services unavailable.";
     return;
   }
+
+  $("status").textContent = "Finding your location...";
 
   navigator.geolocation.getCurrentPosition(
     position => {
       const lat = position.coords.latitude;
       const lon = position.coords.longitude;
 
+      lastLocation = {lat,lon};
+
       localStorage.setItem(LOCATION_KEY,
-        JSON.stringify({lat,lon}));
+        JSON.stringify(lastLocation));
 
       loadTimes(lat,lon);
+      $("settingsLocation").textContent =
+        "Location successfully detected.";
     },
-
     error => {
-      console.log("Location error:",error);
-
-      try {
-        const saved = JSON.parse(
-          localStorage.getItem(LOCATION_KEY)
-        );
-
-        if (saved && Number.isFinite(saved.lat) &&
-            Number.isFinite(saved.lon)) {
-          $("location").textContent =
-            "Using last saved location · "+
-            Intl.DateTimeFormat().resolvedOptions().timeZone;
-
-          loadTimes(saved.lat,saved.lon);
-          return;
-        }
-      } catch(e) {}
-
-      $("location").textContent = "Location permission needed";
+      console.log(error);
       $("status").textContent =
-        "Allow location access to calculate Shabbos times.";
-    },
+        "Please allow location access in your phone settings.";
 
+      if (lastLocation) loadTimes(lastLocation.lat,lastLocation.lon);
+    },
     {
       enableHighAccuracy:false,
       timeout:15000,
@@ -696,28 +1032,31 @@ function startLocation() {
   );
 }
 
-async function refreshApp() {
-  if (refreshInProgress) return;
-
-  refreshInProgress = true;
-
+function refreshApp() {
   const timezone =
     Intl.DateTimeFormat().resolvedOptions().timeZone;
 
-  const dateKey = new Date().toLocaleDateString();
+  const date = new Date().toLocaleDateString();
+  const changed = timezone !== currentTimezone ||
+                  date !== currentDate;
 
-  const changed =
-    timezone !== currentTimezone ||
-    dateKey !== currentDate;
+  if (changed) {
+    currentTimezone = timezone;
+    currentDate = date;
 
-  currentDate = dateKey;
-
-  if (changed || !candleTime ||
-      candleTime.getTime() < Date.now()) {
-    startLocation();
+    if (lastLocation) {
+      loadTimes(lastLocation.lat,lastLocation.lon);
+    } else {
+      requestLocation();
+    }
+  } else if (!candleTime ||
+             candleTime.getTime() < Date.now()) {
+    if (lastLocation) {
+      loadTimes(lastLocation.lat,lastLocation.lon);
+    } else {
+      requestLocation();
+    }
   }
-
-  refreshInProgress = false;
 }
 
 document.addEventListener("visibilitychange",() => {
@@ -727,28 +1066,38 @@ document.addEventListener("visibilitychange",() => {
   }
 });
 
-window.addEventListener("focus",refreshApp);
-
 window.addEventListener("pageshow",() => {
   updateClock();
   refreshApp();
 });
 
+window.addEventListener("focus",refreshApp);
+
 renderReminders();
-saveReminders();
+saveData();
 updateClock();
 
 setInterval(updateClock,1000);
+setInterval(refreshApp,5*60*1000);
 
-// Recheck times periodically, not just when opening the app.
-setInterval(refreshApp,15*60*1000);
+try {
+  lastLocation = JSON.parse(localStorage.getItem(LOCATION_KEY));
+} catch(e) {}
 
-startLocation();
+if (lastLocation &&
+    Number.isFinite(lastLocation.lat) &&
+    Number.isFinite(lastLocation.lon)) {
+  loadTimes(lastLocation.lat,lastLocation.lon);
+} else {
+  requestLocation();
+}
+
+currentDate = new Date().toLocaleDateString();
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load",() => {
     navigator.serviceWorker.register("./sw.js")
-      .catch(error => console.log("Service worker:",error));
+      .catch(e => console.log("Service worker error",e));
   });
 }
 </script>
